@@ -48,6 +48,31 @@ Every project starts with a `CLAUDE.md` rulebook before the first line of code (
 | Store-analytics agents | Tooling | The spec and plans were written with superpowers, and 60+ automated tests back them. Two agents run in production: every morning they pull App Store Connect and Firebase data, apply anomaly rules and send a Claude-written digest to Telegram. |
 | Game art pipeline | Games | AI-generated icons are chroma-keyed and turned into Unity assets through MCP, with no manual imports. |
 
+## Everything built this way: 18 agent systems and workflows
+
+Ten are in use today. The others are finished one-off jobs, drafts waiting for my review, a paused pipeline and three products built this way.
+
+| # | System | What it does | Numbers | State |
+|---|---|---|---|---|
+| 1 | how-i-build (this repo) | The flow, the rules, the skills and the templates every agent works under. | Rulebooks of about 700 and 800 lines | In use |
+| 2 | Localisation pipeline | Agents translated both games, and a script checked every line before release. | About 1,560 agents, 16 languages | Shipped |
+| 3 | Store listings | Agents wrote the store pages, and scripts pushed them through Apple's and Google's APIs. | 100 listings | Shipped |
+| 4 | Store-analytics agents | Every morning they pull store and Firebase data, apply anomaly rules and send me a digest. | Five-agent design, two agents live, 60+ tests | In use daily |
+| 5 | Operations dashboard | One screen for store and finance data, calendar and email digests, and what the agents are doing. | 7 scheduled agents | In use |
+| 6 | Finance pipeline | Rebuilds revenue from Apple's finance reports instead of trusting the dashboard. | Found a 30 to 58% undercount | In use |
+| 7 | Keyword audit | Agents checked the search volume of every store keyword. | 31 agents, 10 storefronts, 63% of keywords dead | Done, June 2026 |
+| 8 | Exception sweep | A week of live error reports grouped, traced to a root cause and fixed. | 27 crash signatures, 17 fixes | Done, September 2026 |
+| 9 | Review-reply agents | Agents read store reviews and draft a reply to each. Nothing is posted without me. | 201 drafts | Waiting for my review |
+| 10 | Video and posting agent | Builds short 3D videos from the game's own assets, adds voices and captions, and stages each post for my approval. | 21 videos in three weeks | In use |
+| 11 | Social posting pipeline | Scheduled clips with game footage, queued to several platforms, approved by message. | Ran daily | Paused |
+| 12 | MCP tool servers | Seven tool servers wired into my agents: store keyword data, the Unity Editor, Blender, mail, calendar and task boards. Plus a command-line helper I built over a keyword-data API. | 7 servers | In use |
+| 13 | Unity through MCP | Agents read the game editor and change it through Unity's own API. Reading is free. Writing needs my yes. | Three games | In use |
+| 14 | Art pipeline | AI-made icons are cleaned up and turned into Unity assets, with no manual imports. | No manual imports | In use |
+| 15 | [FixThenShip](#web-product-example-fixthenship) | A product that reviews an app the way Apple's reviewer would and starts one coding agent per fixable problem. | Built in one day, 375 tests | Built, code public |
+| 16 | [Hoardfire](#game-example-hoardfire) | A new game built by an agent team from a written plan: a failing test first, then the code, then a commit. | Two weeks, about 1,300 tests | In testing |
+| 17 | [Dog to Wag](#app-example-dog-to-wag) | An app built through the same flow. A fixed engine decides, and the AI only explains. | Spec to iPhone in 3 days, 904 tests | Stopped before launch |
+| 18 | Pitch-deck workflow | Agents built decks with a fact-check and a visual check before anything was sent. | 25 agents | Done |
+
 ## App example: Dog to Wag
 
 Dog to Wag is a subscription app, not a game, that coaches owners of reactive dogs. It went through the same flow, with a React Native stack instead of Unity. The first spec was written on 24 September 2026, and a build was installed on an iPhone on 26 September.
@@ -80,6 +105,22 @@ Dog to Wag is a subscription app, not a game, that coaches owners of reactive do
 | **Review** | Two independent reviews of the code, one by a Devin session on its strongest mode and one by a panel of Claude agents with a sceptic for each finding, confirmed 39 findings. Six sessions fixed them within the hour. |
 | **Test** | 375 tests. Code that passed the agent's own tests failed on a real app four times, so every check was run on a real app before it was trusted. Inside the product, its own re-check decides whether a fix worked, never the agent that wrote the fix. |
 | **Result** | On the sample app: 7 likely rejections found in about 3 minutes, 7 pull requests opened in about 5, and after the re-check 4 fixed and verified and 3 that need the developer. The website, a demo video and a deck shipped the same day. My part was the product: which problem, who it is for, and the calls on the day. |
+
+## Game example: Hoardfire
+
+Hoardfire is a mobile idle game: you are a young dragon guarding a hoard, it fights by itself, and you tap to breathe fire, upgrade it and raid cities. It is in testing and not released. It went through the same flow in Unity, on top of the code of my earlier game, Northeld. The fork was made on 28 October 2026, the first iPhone build came nine days later, and the fourth on 10 November.
+
+**Stack:** Unity 6 · C# (IL2CPP) · MCP for Unity · Blender MCP · a Python balance simulator · NUnit
+
+| Step | What happened |
+|---|---|
+| **Brainstorm** | A study of the idle genre on live store data came first, then a name check across both stores, trademarks, domains and handles. |
+| **Spec** | A brief, eight plan documents and a decision log, taken through three rounds of review before any code. Every product call I made went into the plan as a numbered ruling. |
+| **Plan** | Small tasks, each naming its files, its failing test and when it counts as done. A rulebook of about 600 lines, with a list of project setup the agents must never touch. |
+| **Build** | Coding agents built it task by task: a failing test, then the code, then a commit. They worked inside the Unity Editor and Blender through MCP. 426 commits on 13 working days. |
+| **Review** | One agent per task, then a reviewer agent. I played every test build on my phone, and one session gave 34 notes that became the next tasks. |
+| **Test** | About 1,300 automated tests. Every number lives in 30 CSV balance tables, and a simulator that plays the game checks 46 pacing targets before a number goes in. |
+| **Result** | Four iPhone test builds in two weeks. My part was the product: the brief, the design calls, the look, and deciding when each build was ready. |
 
 ## Templates
 
